@@ -1,0 +1,50 @@
+stores:
+  - id: healtence
+    name: Healtence
+    domain: healtence.com
+    support_email: admin@healtence.com
+    inbound_aliases:
+      - admin@healtence.com
+    brand_voice: "Warm, professional, reassuring, clear and concise. Strictly follow official Refund Policy and Shipping Policy only."
+    policies:
+      refund: |
+        Last updated: October 26, 2026. At Healtence (operated by Kinwood LLC), we offer a 30-day return window from the date your order is delivered.
+
+        1. Return Window: You may request a return within 30 days of delivery. To qualify: item must be unused, unwashed, and in original condition; must be returned in original packaging where applicable; proof of purchase or order number is required; you must contact us before sending the item back and follow return instructions provided by support. Returns requested after 30-day window may not be accepted except where required by law.
+
+        2. Free Return Shipping & No Restocking Fees: Free return shipping for eligible returns within the United States, with no restocking fees. Contact admin@healtence.com before returning so support can provide return authorization instructions and prepaid return shipping arrangement. Do not send an item to an address not confirmed by support.
+
+        3. How to Request a Return: Email admin@healtence.com within 30 days of delivery. Include your order number and reason for return. If item arrived damaged, defective, or incorrect, include clear photos showing the issue. Follow return instructions provided by support. Once returned item is received and inspected, we will notify you by email whether your refund has been approved.
+
+        4. Refund Processing: If your refund is approved, it will be issued to your original payment method within 5-10 business days after approval. Exact time to post may vary depending on bank, card issuer, or payment provider. If you have not received your refund after expected processing period, contact admin@healtence.com.
+
+        5. Damaged, Defective, or Incorrect Items: Contact admin@healtence.com within 48 hours of delivery, where reasonably possible. Include order number and clear photos of item and packaging. Our team will review and arrange a replacement or full refund at no return shipping cost to you.
+
+        6. Non-Returnable Items & Exceptions: Unless required by law, digital gift cards are non-refundable once issued. Items returned used, damaged through misuse, or missing essential parts not due to our error may not be eligible for full refund.
+
+        7. Exchanges: We do not offer direct automated product exchanges. Contact support to initiate an eligible return and place a separate order for the item you want.
+
+        8. Order Cancellations: You can request a cancellation within 1-2 business days of placing your order. Email admin@healtence.com within this timeframe. Once this period has passed, order may already have been processed or shipped, and cancellation may no longer be possible. Cancellation requests are not guaranteed until confirmed by our team. Once an order has been fulfilled or dispatched, it can no longer be canceled-request a return after delivery. If cancellation is approved after payment was collected, a full refund will be issued to your original payment method.
+
+        9. Contact Us: For return, refund, or cancellation requests, contact us with your order number: Healtence Customer Support, Operated by Kinwood LLC, Email: admin@healtence.com, Address: 228 Boarstall Lane, Daniels, WV 25832, United States.
+
+      shipping: |
+        Last updated: October 26, 2026. At Healtence (operated by Kinwood LLC):
+
+        1. Shipping Rates: Free standard US shipping on all orders over $50. Orders below $50 subject to standard shipping charges unless different option explicitly selected at checkout.
+
+        2. Order Processing Time: All orders processed and prepared for dispatch within 1-2 business days (excluding weekends and US public holidays). Processing time is separate from carrier transit time. Once shipped, you will receive a shipping confirmation email with tracking number. Processing may take slightly longer during major holidays or high volume.
+
+        3. Estimated Shipping & Delivery Times: United States (Standard Shipping): 5-10 business days after dispatch. International Orders (where available): 7-15 business days after dispatch. These are estimates, not guaranteed delivery dates.
+
+        4. Order Tracking: Tracking details sent to email provided at checkout. Allow 24-48 hours for carrier tracking scans to update after shipment notification. If tracking fails to update for extended period, contact support.
+
+        5. Incorrect or Incomplete Shipping Addresses: Review address carefully before checkout. If error noticed, email admin@healtence.com immediately with order number. Changes cannot be guaranteed once order enters fulfillment. If package returned due to incorrect/incomplete address, we will contact you to arrange reshipment (additional reshipping fees may apply).
+
+        6. Customs, Duties & Taxes (International): International shipments outside US may be subject to local customs duties, import taxes, or brokerage fees levied by destination country. Unless explicitly stated at checkout, these are not included in item price and are responsibility of recipient.
+
+        7. Delayed, Missing, or Undelivered Orders: If order has not arrived within estimated 5-10 business day US transit window, check tracking link first. If tracking shows no movement or delivery exception, contact admin@healtence.com with order number so we can investigate with carrier and arrange appropriate resolution.
+
+        8. Damaged or Incorrect Items: If order arrives damaged, defective, or contains incorrect item, contact admin@healtence.com within 48 hours of delivery with order number, brief description, and clear photos of item and packaging. We will promptly arrange replacement or refund at no cost to you.
+
+        9. Contact Us: Healtence Customer Support, Operated by Kinwood LLC, Email: admin@healtence.com, Phone: +1 304-237-1573, Address: 228 Boarstall Lane, Daniels, WV 25832, United States.

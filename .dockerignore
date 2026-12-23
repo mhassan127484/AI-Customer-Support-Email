@@ -1,0 +1,8 @@
+*
+!app/
+!config/
+!static/
+!templates/
+!requirements.txt
+**/__pycache__/
+**/*.pyc

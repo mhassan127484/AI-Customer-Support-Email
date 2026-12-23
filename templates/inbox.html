@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Healtence AI Support - Dashboard</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/static/app.css" />
+<script src="/static/inbox.js" defer></script>
+</head>
+<body class="h-dvh overflow-hidden bg-slate-100 text-slate-900 font-sans antialiased">
+
+<div class="flex flex-col h-full">
+  <header class="bg-slate-900 text-white px-3 sm:px-5 py-3 flex items-center gap-3 sm:gap-4 shrink-0 border-b border-slate-800">
+    <div class="flex items-center gap-2.5">
+      <div aria-hidden="true" class="w-8 h-8 rounded-lg bg-indigo-600 grid place-items-center font-extrabold text-sm">H</div>
+      <div class="sr-only sm:not-sr-only">
+        <h1 class="font-bold text-sm leading-tight">Healtence AI</h1>
+        <div class="text-[11px] text-slate-400">Support Dashboard</div>
+      </div>
+    </div>
+
+    <div class="ml-auto flex items-center gap-3 min-w-0">
+      <div class="hidden sm:flex items-center gap-2 text-xs text-slate-300">
+        <span id="userAvatar" aria-hidden="true" class="w-7 h-7 rounded-full bg-indigo-600 grid place-items-center font-bold text-white"></span>
+        <div class="text-right leading-tight">
+          <div id="whoami" class="font-semibold text-white">...</div>
+          <div id="whoamiRole" class="text-[10px] text-slate-400">-</div>
+        </div>
+      </div>
+      <button id="mailboxBtn" type="button" class="px-3 py-1.5 min-h-[40px] sm:min-h-0 rounded-lg text-xs font-medium bg-slate-800 hover:bg-indigo-600/40 border border-slate-700">Mailbox</button>
+      <button id="logoutBtn" type="button" class="px-3 py-1.5 min-h-[40px] sm:min-h-0 rounded-lg text-xs font-medium bg-slate-800 hover:bg-red-600/30 border border-slate-700">Logout</button>
+    </div>
+  </header>
+
+  <div id="banner" role="status" class="hidden px-5 py-2 text-xs font-semibold bg-amber-100 text-amber-900 border-b border-amber-200 shrink-0"></div>
+
+  <section aria-label="Totals" class="grid grid-cols-4 gap-2 sm:gap-3.5 px-3 sm:px-5 pt-3 sm:pt-4 pb-2 shrink-0">
+    <div class="kpi"><div class="kpi-label">Pending Approval</div><div id="kpiPending" class="kpi-value">0</div></div>
+    <div class="kpi"><div class="kpi-label">Sent Replies</div><div id="kpiSent" class="kpi-value">0</div></div>
+    <div class="kpi"><div class="kpi-label">Needs Attention</div><div id="kpiFailed" class="kpi-value">0</div></div>
+    <div class="kpi"><div class="kpi-label">Total Tickets</div><div id="kpiTotal" class="kpi-value">0</div></div>
+  </section>
+
+  <main id="main" class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-4 px-3 sm:px-5 pt-2 pb-3 sm:pb-5">
+    <section id="listPane" aria-label="Ticket list" class="bg-white border border-slate-200 rounded-xl shadow-card flex flex-col min-h-0 overflow-hidden">
+      <div class="px-4 py-2.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h2 id="listTitle" class="font-bold text-sm">All Tickets</h2>
+          <div class="text-[11px] text-slate-600"><span id="listCount"></span> <span id="updated"></span></div>
+        </div>
+        <button id="refreshBtn" type="button" class="pill shrink-0">Refresh</button>
+      </div>
+      <form id="searchForm" role="search" class="px-3 pt-2.5 space-y-2">
+        <div class="flex gap-1.5">
+          <select id="searchField" aria-label="Search in" class="filter-box w-[118px] shrink-0">
+            <option value="all">Everything</option>
+            <option value="customer">Customer</option>
+            <option value="order">Order number</option>
+            <option value="id">Ticket ID</option>
+          </select>
+          <input id="searchInput" type="search" placeholder="Search tickets..." aria-label="Search tickets" maxlength="200" class="filter-box flex-1 min-w-0" />
+        </div>
+        <div class="flex items-center gap-1.5 text-[11px] text-slate-600">
+          <label for="dateFrom">From</label><input id="dateFrom" type="date" class="filter-box flex-1 min-w-0" />
+          <label for="dateTo">to</label><input id="dateTo" type="date" class="filter-box flex-1 min-w-0" />
+          <button id="clearBtn" type="button" class="pill hidden shrink-0">Clear</button>
+        </div>
+      </form>
+      <div id="filters" class="flex flex-wrap gap-1.5 px-3 py-2.5 border-b border-slate-200">
+        <button type="button" data-status="" class="pill">All</button>
+        <button type="button" data-status="pending_approval" class="pill">Pending</button>
+        <button type="button" data-status="received,sending" class="pill">In progress</button>
+        <button type="button" data-status="ai_failed,send_failed" class="pill">Failed</button>
+        <button type="button" data-status="sent" class="pill">Sent</button>
+        <button type="button" data-status="rejected" class="pill">Rejected</button>
+        <button type="button" data-status="no_reply" class="pill">No reply needed</button>
+      </div>
+      <div id="groups" aria-label="Customer groups" class="flex flex-wrap gap-1.5 px-3 py-2 border-b border-slate-200 bg-slate-50">
+        <button type="button" data-group="inquiry" aria-pressed="false" class="pill">Inquiry</button>
+        <button type="button" data-group="refund" aria-pressed="false" class="pill">Refund</button>
+        <button type="button" data-group="return" aria-pressed="false" class="pill">Return</button>
+        <button type="button" data-group="issue" aria-pressed="false" class="pill">Customer issues</button>
+      </div>
+      <div id="list" class="flex-1 overflow-y-auto divide-y divide-slate-100"></div>
+    </section>
+
+    <section id="detailPane" aria-label="Ticket" class="hidden lg:flex bg-white border border-slate-200 rounded-xl shadow-card flex-col min-h-0 overflow-hidden">
+      <div id="detail" class="flex-1 overflow-y-auto p-4 sm:p-5"></div>
+    </section>
+  </main>
+</div>
+
+<div id="toastWrap" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-[90vw]"></div>
+</body>
+</html>

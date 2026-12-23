@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+openai
+pydantic
+pyyaml
+python-dotenv
+python-multipart
+psycopg[binary,pool]
+tzdata; sys_platform == "win32"
